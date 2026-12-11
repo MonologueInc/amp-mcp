@@ -83,7 +83,7 @@ const handler = createMcpHandler(
             .string()
             .optional()
             .describe(
-              "Amp project as namespace/name, such as monologue/MonologueBackend. Omit for a thread with no repository.",
+              "Amp project as namespace/name, such as acme/web-app. Omit for a thread with no repository.",
             ),
           title: z.string().max(256).optional().describe("Thread title. Omit to let Amp name it."),
           labels: z.array(z.string()).max(20).optional().describe("Lowercase labels, letters, digits and hyphens."),
