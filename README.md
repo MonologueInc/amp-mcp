@@ -6,7 +6,7 @@ A personal MCP server that lets other agents delegate work to Amp and follow it.
 
 | Tool | What it does |
 | --- | --- |
-| `delegate` | Starts an Amp thread in an orb, optionally in a project such as `monologue/MonologueBackend`. Returns the thread ID at once. |
+| `delegate` | Starts an Amp thread in an orb, optionally in a project such as `monologue/MonologueBackend`, on Claude Opus 5.5 unless `agentMode` names another mode or model. Returns the thread ID at once. |
 | `read_thread` | Reports whether the agent is working, idle, waiting for approval, or stopped on an error, plus its last reply or a condensed transcript. |
 | `follow_up` | Sends a message to a thread. `steer: true` delivers it into a turn already running. |
 | `list_threads` | Lists your threads, most recently updated first. |

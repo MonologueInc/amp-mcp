@@ -87,7 +87,10 @@ const handler = createMcpHandler(
             ),
           title: z.string().max(256).optional().describe("Thread title. Omit to let Amp name it."),
           labels: z.array(z.string()).max(20).optional().describe("Lowercase labels, letters, digits and hyphens."),
-          agentMode: z.string().optional().describe("Amp agent mode key. Omit for the default."),
+          agentMode: z
+            .string()
+            .default("anthropic/claude-opus-5-5")
+            .describe("Amp agent mode or model key, such as anthropic/claude-fable-5-2. Defaults to Claude Opus 5.5."),
         }),
       },
       async (args) => {
