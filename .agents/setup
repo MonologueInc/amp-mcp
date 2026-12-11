@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Prepares a fresh Amp orb: installs npm dependencies from package-lock.json.
+# Node and npm come from the orb base image (package.json needs Node >= 20).
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+step() {
+  local name=$1 start=$SECONDS
+  shift
+  echo "==> $name"
+  "$@"
+  echo "<== $name ($((SECONDS - start))s)"
+}
+
+echo "node $(node -v), npm $(npm -v)"
+
+# A stale snapshot keeps node_modules; npm install then only applies lockfile
+# changes. npm ci would delete and reinstall everything on every run.
+if [ -d node_modules ]; then
+  step "npm install" npm install --no-audit --no-fund --prefer-offline
+else
+  step "npm ci" npm ci --no-audit --no-fund
+fi
